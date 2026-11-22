@@ -1,0 +1,77 @@
+[
+  {
+    "id": "intro",
+    "file": "voiceover/intro.mp3",
+    "durationInSeconds": 6.112653,
+    "captions": [
+      {
+        "start": 0,
+        "end": 1.521
+      },
+      {
+        "start": 1.846,
+        "end": 6.084
+      }
+    ]
+  },
+  {
+    "id": "agents",
+    "file": "voiceover/agents.mp3",
+    "durationInSeconds": 12.146939,
+    "captions": [
+      {
+        "start": 0,
+        "end": 5.968
+      },
+      {
+        "start": 6.664,
+        "end": 12.121
+      }
+    ]
+  },
+  {
+    "id": "delivery",
+    "file": "voiceover/delivery.mp3",
+    "durationInSeconds": 7.183673,
+    "captions": [
+      {
+        "start": 0,
+        "end": 5.387
+      },
+      {
+        "start": 5.712,
+        "end": 7.152
+      }
+    ]
+  },
+  {
+    "id": "scale",
+    "file": "voiceover/scale.mp3",
+    "durationInSeconds": 10.396735,
+    "captions": [
+      {
+        "start": 0,
+        "end": 6.362
+      },
+      {
+        "start": 6.687,
+        "end": 10.356
+      }
+    ]
+  },
+  {
+    "id": "outro",
+    "file": "voiceover/outro.mp3",
+    "durationInSeconds": 5.146122,
+    "captions": [
+      {
+        "start": 0,
+        "end": 3.019
+      },
+      {
+        "start": 3.402,
+        "end": 5.108
+      }
+    ]
+  }
+]

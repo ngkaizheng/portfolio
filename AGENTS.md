@@ -20,12 +20,13 @@ Personal portfolio for Ng Kai Zheng (React + TypeScript + Vite, GitHub Pages pro
 - `index.html`, `play/index.html`, `now/index.html`, `uses/index.html`, `showcase/index.html` (sub-pages), `package.json` / `package-lock.json` (dependencies), `vite.config.ts`
 - `public/resume/NgKaiZheng_Resume.pdf`
 - `README.md`, `AGENTS.md`
+- `video/` (owner-approved): Remotion self-intro video project with its own `package.json`; copy follows R1
 
 ### Out of Scope (ask first)
 
 - Backend services, analytics, trackers, third-party embeds
   - Exception (owner-approved): the anonymous Abacus visitor counter in `src/lib/visits.ts`
-- Video assets (owner chose pure 3D)
+- Video assets on the site itself (owner chose pure 3D); the standalone `video/` project is the exception
 - Changing hosting (custom domain, `base` path) or the Pages workflow
 
 ---
