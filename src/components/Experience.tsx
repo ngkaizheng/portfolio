@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { gsap } from 'gsap'
 import { caseStudies, currentRole, internship, type CaseStudy } from '../data/content'
 import { pad } from '../lib/hooks'
@@ -20,7 +20,9 @@ function CasePanel({ study, index }: { study: CaseStudy; index: number }) {
           <span>{pad(index + 1)}</span> / {pad(caseStudies.length)}
           <em>{study.metricLabel}</em>
         </p>
-        <p className="case-metric">{study.metric}</p>
+        <p className="case-metric" style={{ '--len': study.metric.length } as CSSProperties}>
+          {study.metric}
+        </p>
         <h3 id={`case-${study.id}`} className="case-title">
           {study.title}
         </h3>

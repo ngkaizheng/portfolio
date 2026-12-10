@@ -286,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
     result: 'Logs, alerts and request traces in one place for production diagnostics.',
     tech: ['Azure Monitor', 'Application Insights', 'Distributed Tracing', 'Alerting'],
     metric: 'Traces',
-    metricLabel: 'logs and alerts too',
+    metricLabel: 'logs · alerts · tracing',
     showcase: {
       type: 'scene',
       scene: 'observe',

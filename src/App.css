@@ -991,11 +991,16 @@ a:hover .roll-ch > span:last-child,
   font-style: normal;
 }
 
+.case-copy {
+  container-type: inline-size;
+}
+
 .case-metric {
   margin: 14px 0 10px;
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: clamp(60px, 12vh, 148px);
+  /* --len (characters) caps the size so long metrics never overflow the copy column. */
+  font-size: min(clamp(60px, 12vh, 148px), 100cqi / (var(--len, 4) * 1.08));
   line-height: 0.84;
   letter-spacing: -0.045em;
   color: transparent;
@@ -1254,6 +1259,9 @@ a:hover .roll-ch > span:last-child,
 
 .scene-stage {
   position: relative;
+  /* A definite width stops min-height from widening the frame through the
+     aspect ratio on narrow screens. */
+  width: 100%;
   aspect-ratio: 16 / 9;
   min-height: 220px;
 }
@@ -2388,6 +2396,7 @@ a:hover .roll-ch > span:last-child,
 
 .edu-cgpa {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: 16px;
   margin: 0;
@@ -2720,7 +2729,7 @@ a:hover .roll-ch > span:last-child,
   padding: 10px 14px;
   border-bottom: 1px solid rgba(236, 235, 228, 0.1);
   font-size: 11px;
-  color: #6f6e69;
+  color: #807f79;
 }
 
 .term-bar button {
@@ -2984,7 +2993,7 @@ a:hover .roll-ch > span:last-child,
   }
 
   .case-metric {
-    font-size: min(12vh, 19vw);
+    font-size: min(12vh, 19vw, 100cqi / (var(--len, 4) * 1.08));
   }
 
   .case-psr > div {
