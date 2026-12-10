@@ -9,9 +9,9 @@ One full-screen particle system (custom GLSL, ~22k points) sits behind the whole
 | Section | Swarm shape | Meaning |
 |---|---|---|
 | Hero | Breathing sphere | The core |
-| Experience | Hub + 5 agents linked by streams, packets running along the links | Multi-agent orchestration |
+| Experience | Hub + 5 nodes linked by streams, packets running along the links | Connected services |
 | ↳ API Gateway case | Traffic funnels through a TLS ring; a token bucket lets a burst through, then the refill rate; three routes out | Routing, token-bucket rate limiting, TLS termination |
-| ↳ Observability case | Radar scope with sweep, log streams flowing into the centre, heartbeat trace | Application Insights: centralized logging, health |
+| ↳ Observability case | Radar scope with sweep, log streams flowing into the centre, heartbeat trace | Azure Monitor: logging, alerting, distributed tracing |
 | ↳ Tech & Business Analysis case | Two people at a table, a shared ERD between them, conversation arc | Domain boundaries with the Customer Data Hub team |
 | Projects | Three stacked tiers with pillar connectors | Layered architecture |
 | Stack | Rotating spiral galaxy | Everything in the toolbox |
@@ -52,7 +52,7 @@ src/
 ## Sections
 
 - **Hero** — Liquid-weight name (letters thin out near the pointer), scrambling role, animated stats, resume CTA
-- **Experience** — Pinned horizontal scroll through 10 Etiqa case files (problem / solution / result) + AIO Synergy internship. Each case has an animated diagram: agent pipeline, delivery timeline, delivered modules, routing patterns, monolith vs micro-frontends, screening pipeline, ABAC permit/deny flow — or a live particle scene (API gateway, observability, domain analysis)
+- **Experience** — Pinned horizontal scroll through 11 Etiqa case files (problem / solution / result) + AIO Synergy internship. Each case has an animated diagram: delivered modules, hiring pipeline, LLM screening pipeline, design-system and service tiers, monolith vs micro-frontends, policy-based permit/deny flow, docs-before-code pipeline — or a live particle scene (API gateway, observability, domain analysis)
 - **Projects** — Pet Appointment, RAG Chat, Blockchain Multiplayer Game, each with an animated blueprint (packets flow along the architecture links, 3D tilt on hover)
 - **Stack** — Category index rows with a hover wipe
 - **Education** — UTM, CGPA 4.0 fill, Dean's List across all 8 semesters
