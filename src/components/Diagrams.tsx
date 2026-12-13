@@ -2,12 +2,12 @@ import { useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } fr
 import type {
   AbacShowcase,
   CompareShowcase,
-  FlowsShowcase,
   ModulesShowcase,
   PipelineShowcase,
   Project,
   SceneShowcase,
   Showcase,
+  TiersShowcase,
 } from '../data/content'
 import { pad, useInView } from '../lib/hooks'
 import { hasFinePointer } from '../lib/env'
@@ -40,33 +40,6 @@ function Pipeline({ stages }: PipelineShowcase) {
           </li>
         ))}
       </ol>
-    </div>
-  )
-}
-
-function Timeline({ before, after, improvement }: CompareShowcase) {
-  // One cell per day: two weeks before, one week after.
-  const rows = [
-    { ...before, days: 14, after: false },
-    { ...after, days: 7, after: true },
-  ]
-  return (
-    <div className="tl">
-      {rows.map((row) => (
-        <div className={`tl-row${row.after ? ' is-after' : ''}`} key={row.label}>
-          <p className="tl-label">
-            <span>{row.label}</span>
-            <strong>{row.value}</strong>
-            <em>{row.sublabel}</em>
-          </p>
-          <div className="tl-bar" aria-hidden="true">
-            {Array.from({ length: row.days }, (_, i) => (
-              <i key={i} style={vars({ '--i': i })} />
-            ))}
-          </div>
-        </div>
-      ))}
-      <p className="fig-stamp">{improvement}</p>
     </div>
   )
 }
@@ -106,63 +79,33 @@ function SplitDeploy({ before, after, improvement }: CompareShowcase) {
   )
 }
 
-function Flows({ flows }: FlowsShowcase) {
+// One source at the top feeds every layer below it; a packet drops down each
+// link and each tier lights up as it arrives.
+function Tiers({ tiers }: TiersShowcase) {
   return (
-    <div className="flows">
-      {flows.map((flow) => (
-        <div className={`flow flow-${flow.name.toLowerCase()}`} key={flow.name}>
-          <p className="flow-name">{flow.name}</p>
-          {flow.name === 'Sequential' && (
-            <div className="flow-seq" style={vars({ '--n': flow.steps.length })}>
-              <div className="flow-track" aria-hidden="true">
-                <i className="flow-packet" />
-              </div>
-              <ol>
-                {flow.steps.map((step, i) => (
-                  <li key={step} style={vars({ '--i': i })}>
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            </div>
+    <div className="tiers" style={vars({ '--rows': tiers.length })}>
+      {tiers.map((row, r) => (
+        <div key={r} className="tier-wrap">
+          {r > 0 && (
+            <span className="tier-link" aria-hidden="true" style={vars({ '--r': r - 1 })}>
+              <i className="tier-packet" />
+            </span>
           )}
-          {flow.name === 'Parallel' && (
-            <div className="flow-par">
-              <span className="flow-fork" aria-hidden="true" />
-              <ol>
-                {flow.steps.map((step) => (
-                  <li key={step}>
-                    <span className="flow-lane" aria-hidden="true">
-                      <i className="flow-packet" />
-                    </span>
-                    <span className="flow-node">{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-          {flow.name === 'Percentage' && (
-            <div className="flow-pct">
-              <div className="flow-meter" aria-hidden="true">
-                <i />
-                <span className="flow-threshold" />
-              </div>
-              <ol>
-                {flow.steps.map((step, i) => (
-                  <li key={step} className={i === flow.steps.length - 1 ? 'flow-node flow-target' : 'flow-meta'}>
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
+          <ul className="tier" style={vars({ '--c': row.length, '--r': r })}>
+            {row.map((node, i) => (
+              <li className="tier-node" key={node.name} style={vars({ '--i': i })}>
+                {node.name}
+                {node.note && <small>{node.note}</small>}
+              </li>
+            ))}
+          </ul>
         </div>
       ))}
     </div>
   )
 }
 
-function Modules({ modules, team, timeline }: ModulesShowcase) {
+function Modules({ modules, facts }: ModulesShowcase) {
   return (
     <div className="mods">
       <div className="mods-grid">
@@ -180,21 +123,19 @@ function Modules({ modules, team, timeline }: ModulesShowcase) {
         ))}
       </div>
       <dl className="mods-foot">
-        <div>
-          <dt>Team</dt>
-          <dd>{team}</dd>
-        </div>
-        <div>
-          <dt>Timeline</dt>
-          <dd>{timeline}</dd>
-        </div>
+        {facts.map((f) => (
+          <div key={f.label}>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   )
 }
 
-// ABAC: attributes flow into the policy, the decision alternates between
-// permit and deny (the context attribute mismatches on the deny cycle),
+// Authorization: inputs flow into the policy, the decision alternates between
+// permit and deny (the last input, the resource owner, mismatches on the deny cycle),
 // and the decision is enforced in both the UI and the API.
 function Abac({ inputs, policy, decisions, enforce }: AbacShowcase) {
   const policyAt = { x: 214, y: 125 }
@@ -311,9 +252,9 @@ function renderShowcase(showcase: Showcase) {
     case 'pipeline':
       return <Pipeline {...showcase} />
     case 'compare':
-      return showcase.variant === 'timeline' ? <Timeline {...showcase} /> : <SplitDeploy {...showcase} />
-    case 'flows':
-      return <Flows {...showcase} />
+      return <SplitDeploy {...showcase} />
+    case 'tiers':
+      return <Tiers {...showcase} />
     case 'modules':
       return <Modules {...showcase} />
     case 'abac':
