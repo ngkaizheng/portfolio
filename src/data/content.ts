@@ -553,11 +553,19 @@ export const nowPage: InfoPageContent = {
     },
     {
       title: 'Learning',
-      items: [{ label: 'TODO', text: 'What are you learning right now? A course, a book, a technology.', todo: true }],
+      items: [
+        {
+          label: 'RAG',
+          text: 'RAG in practice: retrieval, reranking and evals that show whether a change actually helps.',
+        },
+      ],
     },
     {
       title: 'Building',
-      items: [{ label: 'TODO', text: 'A side project you are working on, if any.', todo: true }],
+      items: [
+        { label: 'RAGLens', text: 'A RAG demo that visualizes each step of the pipeline.' },
+        { label: 'Indie game', text: 'A roguelike for Steam, prototyped on the web first, with Unity next.' },
+      ],
     },
   ],
 }
